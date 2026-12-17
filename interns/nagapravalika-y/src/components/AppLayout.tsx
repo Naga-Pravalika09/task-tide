@@ -12,7 +12,7 @@ import {
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { useQueryClient } from '@tanstack/react-query';
-import { type ReactNode, useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router';
 import { useAuthStore } from '../store';
 import styles from './AppLayout.module.css';
@@ -135,29 +135,17 @@ export function AppLayout({ children }: AppLayoutProps) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const clearToken = useAuthStore((state) => state.clearToken);
-  const { setColorScheme } = useMantineColorScheme();
+  const { colorScheme, setColorScheme } = useMantineColorScheme();
 
-  const [colorTheme, setColorTheme] = useState<'light' | 'dark'>(() => {
-    try {
-      return localStorage.getItem(THEME_STORAGE_KEY) === 'dark'
-        ? 'dark'
-        : 'light';
-    } catch {
-      return 'light';
-    }
-  });
 
-  useEffect(() => {
+  function handleToggleTheme() {
+    const nextColorScheme = colorScheme === 'dark' ? 'light' : 'dark';
+    setColorScheme(nextColorScheme);
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, colorTheme);
+      localStorage.setItem(THEME_STORAGE_KEY, nextColorScheme);
     } catch {
       // ignore storage failures
     }
-    setColorScheme(colorTheme);
-  }, [colorTheme, setColorScheme]);
-
-  function handleToggleTheme() {
-    setColorTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }
 
   function handleLogout() {
@@ -167,7 +155,7 @@ export function AppLayout({ children }: AppLayoutProps) {
   }
 
   const nextThemeLabel =
-    colorTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    colorScheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
 
   return (
     <AppShell
@@ -201,7 +189,7 @@ export function AppLayout({ children }: AppLayoutProps) {
               aria-label={nextThemeLabel}
               onClick={handleToggleTheme}
             >
-              {colorTheme === 'dark' ? <SunIcon /> : <MoonIcon />}
+              {colorScheme === 'dark' ? <SunIcon /> : <MoonIcon />}
             </ActionIcon>
           </Tooltip>
         </Group>
@@ -228,7 +216,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                 onClick={handleToggleTheme}
                 visibleFrom="sm"
               >
-                {colorTheme === 'dark' ? <SunIcon /> : <MoonIcon />}
+                {colorScheme === 'dark' ? <SunIcon /> : <MoonIcon />}
               </ActionIcon>
             </Tooltip>
           </Group>

@@ -3,16 +3,107 @@
 ## Part 1 — Written by me (the intern)
 
 ### My plan
-<!-- How I planned the project with AI before writing code: the breakdown, the order, the structure. -->
+I started by understanding the project requirements, AGENTS.md instructions and the Figma design. I selected Track B to develop the application with AI assistance while understanding the code and implementation.
+
+I divided the project into smaller steps:
+- Project setup and folder structure.
+- Routing and authentication.
+- GoREST API integration.
+- Tasks list, filters and pagination.
+- Task creation, editing and deletion.
+- Optimistic updates and error handling.
+- UI improvements and responsive design.
+- Testing, deployment and documentation.
+I followed the revised mandatory Tasks scope instead of implementing the optional Board, Dashboard and People features. I worked on each feature individually to make debugging and testing easier.
 
 ### Step by step
-<!-- Each main step, the prompts I used, what I kept or changed, and why. -->
+Step 1 — Project setup and routing
+
+I set up the project using React, TypeScript, Vite and Mantine. I implemented the required routes, protected routes and the 404 page. I understood how React Router, Outlet and lazy loading work.
+
+Step 2 — Authentication
+
+I implemented token-based authentication using Zustand and sessionStorage. I understood how the token is validated and how authentication state and query cache are cleared during logout.
+
+Step 3 — API integration
+
+I integrated the GoREST v3 API using a reusable API client and TypeScript interfaces. I understood how API requests, authorization headers and HTTP errors are handled.
+
+Step 4 — Tasks list
+
+I implemented task listing with status, priority and assignee filters, debounced search and cursor-based pagination. I used URL parameters to maintain filter values and calculated the overdue count from loaded tasks.
+
+Step 5 — Task creation, editing and deletion
+
+I implemented task forms with manual validation, field-level server errors and deletion confirmation. I understood why PATCH requests should contain only modified fields and how read-only tasks are protected.
+
+Step 6 — Optimistic updates
+
+I implemented optimistic status updates using TanStack Query. I understood how to cancel ongoing queries, save previous cache data, update the UI immediately and restore the previous data if the request fails.
+
+Step 7 — UI improvements
+
+I used Mantine components and CSS Modules to improve the application layout. I worked on dropdown visibility, responsive design, loading states, error states and light/dark themes.
+
+Step 8 — Testing and deployment
+
+I tested the implemented features, ran production builds and lint checks, and deployed the application on Vercel. I added SPA fallback configuration to support direct access and refreshing nested routes.
+
+Step 9 — GitHub submission
+
+I forked the submission repository, created my own branch and placed the project inside my assigned intern folder. I created a draft pull request and pushed the project without modifying the root repository files.
 
 ### Hiccups and breakages
-<!-- What broke, how I found it, how I fixed it. -->
+T1 — Incorrect query key
+
+When I changed the task filters, the URL changed, but the displayed tasks did not update correctly. I identified that the query key contained only ['tasks'] and did not include the filters.
+
+The issue was fixed by changing the query key to ['tasks', filters]. This ensured that different filter combinations maintained separate cached results.
+
+T2 — Incorrect server validation error handling
+
+When the API returned an HTTP 422 validation error, the error appeared in a general alert instead of below the corresponding input field.
+
+The issue was fixed by mapping the server field errors to the respective form fields using setErrors(). Unmapped errors continued to appear in the general alert.
+
+T3 — Missing optimistic rollback
+
+During optimistic status updates, the previous query data was saved, but it was not restored when the API request failed.
+
+The issue was fixed by using the mutation context and queryClient.setQueryData() to restore the previous cache data inside onError.
+
+The production build and lint checks passed after these three fixes.
+
+Assignee dropdown visibility
+
+The assignee dropdown had visibility and scrolling issues. I improved its styling and added scrolling to make the available options accessible.
+
+Nested route refresh
+
+I identified that direct access to nested routes required SPA fallback configuration. I added deployment configuration files for Vercel and Netlify.
+
+Theme flickering
+
+I noticed flickering while switching between light and dark themes. The identified cause was duplicate theme state and delayed synchronization. The implementation was changed to use Mantine's color scheme directly. Browser verification of the fix is pending.
+
+GitHub submission check failure
+
+The automatic GitHub check failed because a PDF filename contained a Unicode em dash. Git quoted the filename, causing the workflow to incorrectly identify it as a file outside my intern folder.
+
+I resolved this by renaming the PDF using ASCII characters and pushing the correction to my existing branch. The updated GitHub check result is pending verification.
 
 ### What I learned
+Through this project, I learned how to develop and deploy a frontend application using React and TypeScript.
 
+I understood the difference between client state managed using Zustand and server state managed using TanStack Query. I learned the importance of query keys, cache invalidation, optimistic updates and rollback mechanisms.
+
+I also understood how client-side validation and server-side validation work together, how protected routes work and why authentication tokens should not be committed to a repository.
+
+Working with Vite and React Router helped me understand lazy loading, production builds and SPA deployment.
+
+I gained practical experience with Git, GitHub branches, pull requests and automated submission checks.
+
+Most importantly, I learned that AI-generated code should not be accepted blindly. Understanding the implementation, identifying mistakes, testing features and reviewing changes are important parts of AI-assisted software development.
 ## Part 2 — Agent log (written by Jarvis, do not edit)
 
 ### Trap register
