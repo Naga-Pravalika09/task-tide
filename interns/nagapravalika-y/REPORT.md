@@ -361,3 +361,27 @@ Most importantly, I learned that AI-generated code should not be accepted blindl
 - **Questions they asked:** none
 - **Evidence:** Reviewed the entry point and build output: four pages use `React.lazy`, including `TasksPage` (47.58 kB), `TaskFormPage` (88.07 kB), `LoginPage` (6.03 kB), and `NotFoundPage` (0.75 kB). No quiz question was asked during this final checklist session.
 - **Trap planted:** none
+
+#### Session 18 — 2026-12-17
+
+**1. Mantine color-scheme storage alignment**
+- **Intern asked:** "Approved. Implement the minimal two-file storage-key alignment.
+
+1. Configure Mantine's colorSchemeManager in main.tsx to use the existing tasktide_color_scheme key.
+2. Remove the redundant manual localStorage write from AppLayout.tsx.
+3. Ensure Mantine is the single source of truth for theme state and persistence.
+4. Preserve the existing theme toggle, icons and accessible labels.
+5. Run npm run build and npm run lint.
+6. Append a factual session entry to REPORT.md Part 2 without modifying previous entries. Do not claim the flickering is resolved until I verify it in the browser.
+
+Do not modify unrelated files or introduce unnecessary refactoring.
+
+Show me the changes and test results. Do not commit or push until I approve."
+- **Intern's plan:** Use Mantine's color-scheme manager with the existing storage key, remove the manual write, preserve the toggle UI, and verify with build and lint.
+- **What I did:** Configured MantineProvider in src/main.tsx with localStorageColorSchemeManager({ key: THEME_STORAGE_KEY }) and a light fallback. Removed the duplicate storage-key constant and manual localStorage.setItem from src/components/AppLayout.tsx; Mantine now persists the active scheme through the configured manager. The toggle, icon, and accessible labels continue to use Mantine's active colorScheme. npm run build and npm run lint passed. Build retains the existing large main-chunk warning. Flicker behavior remains unverified in a browser.
+- **Concepts:** Mantine color-scheme state and persistence manager.
+- **Intern's decision:** Approved the two-file alignment.
+- **Intern explained back:** n/a
+- **Questions they asked:** none
+- **Evidence:** Build and lint passed; source inspection confirms the provider manager and toggle use the same tasktide_color_scheme key. No browser test was available, so no claim is made that the flicker is resolved.
+- **Trap planted:** none

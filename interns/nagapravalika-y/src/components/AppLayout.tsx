@@ -17,8 +17,6 @@ import { Link, Outlet, useLocation, useNavigate } from 'react-router';
 import { useAuthStore } from '../store';
 import styles from './AppLayout.module.css';
 
-const THEME_STORAGE_KEY = 'tasktide_color_scheme';
-
 interface AppLayoutProps {
   children?: ReactNode;
 }
@@ -141,11 +139,6 @@ export function AppLayout({ children }: AppLayoutProps) {
   function handleToggleTheme() {
     const nextColorScheme = colorScheme === 'dark' ? 'light' : 'dark';
     setColorScheme(nextColorScheme);
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, nextColorScheme);
-    } catch {
-      // ignore storage failures
-    }
   }
 
   function handleLogout() {
