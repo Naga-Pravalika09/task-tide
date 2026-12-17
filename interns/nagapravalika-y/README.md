@@ -65,10 +65,10 @@ From `npm run build` in this project, the lazy-loaded page chunks in `dist/asset
 
 | File | Size |
 | --- | ---: |
-| `LoginPage-B_Sqtr8s.js` | 6.03 kB |
-| `NotFoundPage-BJ5eJucg.js` | 0.75 kB |
-| `TasksPage-B5tBqJjD.js` | 47.58 kB |
-| `TaskFormPage-v2tnRzTu.js` | 88.07 kB |
+| `LoginPage-CtKi57Qr.js` | 6.03 kB |
+| `NotFoundPage-tsHn6Mxn.js` | 0.75 kB |
+| `TasksPage-Dd76ljPE.js` | 47.58 kB |
+| `TaskFormPage-B19EXwlz.js` | 88.07 kB |
 
 Vite also reported the gzip sizes in the build output; these figures are the emitted chunk sizes before gzip. A later build can produce different hash suffixes.
 
@@ -82,7 +82,7 @@ The built `index.html` contains the app’s root element plus references to Vite
 
 ## Screenshot
 
-![TaskTide Tasks page](./docs/tasks-screenshot.png)
+![TaskTide Tasks page](./docs/tasks-screenshot.jpg)
 
 ## Project report
 
